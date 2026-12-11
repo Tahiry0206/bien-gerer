@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=5.0, user-scalable=yes">
+  <title>Bien Gérer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%230b2a43' stroke='%23c9a24a' stroke-width='5'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-family='Times New Roman,serif' font-size='42' font-weight='700' fill='white'%3EB%3Ctspan fill='%23e0bd6a'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button id="logoBtn" class="logo-btn" type="button" aria-label="Ouvrir le menu" aria-haspopup="true" aria-expanded="false" aria-controls="menu" title="Menu">
+      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo Bien Gérer">
+        <defs><radialGradient id="lg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#2a6fa3"/><stop offset="1" stop-color="#0b2a43"/></radialGradient></defs>
+        <circle cx="50" cy="50" r="47" fill="url(#lg)" stroke="#c9a24a" stroke-width="3"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-opacity=".55" stroke-width="1"/>
+        <text x="50" y="64" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-size="40" font-weight="700" fill="#fff">B<tspan fill="#e0bd6a">G</tspan></text>
+      </svg>
+      </button>
+      <div class="brand-text">
+        <h1>Bien Gérer</h1>
+        <p>Mitantana tsara izay ananana</p>
+      </div>
+      <nav id="menu" aria-label="Menu principal">
+      <button class="nav-btn active" data-page="charges">Charges fixes</button>
+      <button class="nav-btn" data-page="revenus">Revenus</button>
+    </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="charges" class="page active">
+      <div class="month-switch">
+        <button id="prevMonth" class="arrow" aria-label="Mois précédent">‹</button>
+        <div><span class="month-label" id="monthLabel"></span><small>Suivi mensuel</small></div>
+        <button id="nextMonth" class="arrow" aria-label="Mois suivant">›</button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="summary-card income-card"><span>Total des revenus du mois</span><strong id="incomeSummary">0 Ar</strong></article>
+        <article class="summary-card expense-card"><span>Total des charges fixes</span><strong id="expenseSummary">0 Ar</strong></article>
+        <article id="availableCard" class="summary-card available-card" tabindex="0" role="button" aria-pressed="false" title="Cliquer pour afficher / masquer"><span>Argent disponible</span><strong id="availableSummary">0 Ar</strong></article>
+        <article class="summary-card daily-card"><span>Disponible par jour</span><strong id="dailySummary">0 Ar</strong></article>
+      </div>
+
+      <div class="section-heading">
+        <div><h2>Charges fixes</h2><p>Ajoutez vos dépenses mensuelles habituelles.</p></div>
+        <button id="exportJpg" class="primary-btn">Exporter en JPG</button>
+      </div>
+      <div class="table-card"><div class="table-wrap">
+        <table>
+          <thead><tr><th>N°</th><th>Détails</th><th>Qté</th><th>P.U.</th><th>P.T.</th><th>Total cumulé</th></tr></thead>
+          <tbody id="chargesBody"></tbody>
+          <tfoot><tr><td colspan="5">Total des charges fixes</td><td id="chargesTotal" class="total-cell">0 Ar</td></tr></tfoot>
+        </table>
+      </div></div>
+    </section>
+
+    <section id="revenus" class="page">
+      <div class="section-heading revenue-heading">
+        <div><h2>Revenus</h2><p>Enregistrez toutes vos sources de revenus du mois sélectionné.</p></div>
+        <div class="month-chip" id="revenueMonth"></div>
+      </div>
+      <div class="table-card"><div class="table-wrap">
+        <table class="revenue-table">
+          <thead><tr><th>N°</th><th>Type</th><th>Revenu</th><th>Total cumulé</th></tr></thead>
+          <tbody id="revenuesBody"></tbody>
+          <tfoot><tr><td colspan="3">Total des revenus du mois</td><td id="revenuesTotal" class="total-cell">0 Ar</td></tr></tfoot>
+        </table>
+      </div></div>
+    </section>
+  </main>
+  <div id="confirmModal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">Désélectionner cette cellule ?</h3>
+      <p id="confirmText">Voulez-vous vraiment retirer la couleur verte ?</p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="ghost-btn" type="button">Annuler</button>
+        <button id="confirmOk" class="primary-btn" type="button">Oui, désélectionner</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

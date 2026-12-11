@@ -1,0 +1,13 @@
+BIEN GERER - projet Android (WebView), Android 8 a 15
+
+OPTION A - Android Studio
+ 1. Dezippez, puis File > Open > dossier BienGererApp. Laissez Gradle se synchroniser.
+ 2. Build > Build Bundle(s) / APK(s) > Build APK(s).
+ 3. L'APK est dans app/build/outputs/apk/debug/app-debug.apk
+
+OPTION B - sans rien installer (GitHub)
+ 1. Creez un depot GitHub, envoyez-y tout le contenu de ce dossier.
+ 2. Onglet Actions > "Build APK" > Run workflow.
+ 3. Telechargez "BienGerer-apk" (artefact) : dezippez, installez app-debug.apk.
+
+Installation : autorisez "sources inconnues" sur le telephone.
